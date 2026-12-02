@@ -33,15 +33,38 @@ header {
     flex-wrap: wrap;
     padding: 5px;
 }
+/* la partie logo */
 
 #logo {
-    float: left;
-    margin-left: 10px;
-    color: #fff;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.1;
+}
+
+#logo a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
 }
 
 #logo span {
+    color: #d4af37;
     color: #D4AF70;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+#logo small {
+    color: #d4af37;
+    color: #D4AF70;
+    font-family: Arial, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-top: 4px;
 }
 
 header nav {
@@ -189,9 +212,15 @@ transform: scale(1.02);
     color: #F8F5EF;
 }
 
-/* la partie a propos */
 
-#Apropos {
+
+
+
+
+
+
+
+ #Apropos {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -216,7 +245,7 @@ transform: scale(1.02);
 
 #Apropos p {
     color: #173F35;
-    padding: 15px;
+    padding: 5px;
     font-weight: 700;
     animation: apparition 1s ease-out;
 }
@@ -239,7 +268,7 @@ transform: scale(1.02);
 #Apropos a {
     text-decoration: none;
     color: #F8F5EF;
-}
+} 
 
 /* la partie contacte */
 #contacte {
@@ -405,11 +434,19 @@ textarea {
         font-size: 14px;
     }
 
-    #logo {
-        text-align: center;
-        padding: 10px;
-    }
+    /* la partie logo */
 
+#logo span {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+#logo small {
+    font-size: 0.6rem;
+}
+
+
+    /* la partie Acceuil */
     #Acceuil {
         width: 100%;
         height: 100vh;
@@ -483,11 +520,45 @@ textarea {
         overflow: hidden;
     }
 
-   
-    #contacte ,form{
-        width: 100%;
-        
-    }
+    /* la partie  */
+        #contacte {
+            padding: 15px 10px;
+        }
+    
+        #contacte h2 {
+            font-size: 1.5rem;
+            text-align: center;
+        }
+    
+        #contacte form {
+            width: 100%;
+            max-width: 420px;
+            box-sizing: border-box;
+            padding: 15px 12px;
+            border-radius: 15px;
+        }
+    
+        #contacte form input,
+        #contacte form textarea {
+            width: 100%;
+            box-sizing: border-box;
+            margin: 6px 0;
+            padding: 14px;
+            font-size: 16px;
+        }
+    
+        #contacte form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+    
+        #btnsubmit {
+            padding: 14px;
+            font-size: 1rem;
+        }
+
+
+
     #lefooter{
         width: 100%;
         display: flex;
