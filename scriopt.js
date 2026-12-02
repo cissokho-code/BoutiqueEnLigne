@@ -13,16 +13,13 @@ boutons.forEach(function (bouton) {
         let prix = Number(bouton.dataset.prix);
 
         // mon numero WhatsApp
-        let numero = "221782201216";
+        let numero = "221782201216"; // 776417823
 
         // Construiricton du message 
         let message = `Bonjour, je souhaite commander ce vêtement.
-
             Produit : ${nom}
             Prix : ${prix.toLocaleString("fr-FR")} FCFA
-
             Est-il disponible ?
-
             Merci !`;
 
         //  Encodage du message pour WhatsApp
