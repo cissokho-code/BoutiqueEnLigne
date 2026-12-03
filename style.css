@@ -4,7 +4,17 @@
     margin: 0;
 }
 
+/* AJOUT : défilement fluide + la navigation fixe ne cache pas les titres */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
 
+/* AJOUT : focus visible au clavier */
+:focus-visible {
+    outline: 3px solid #db9825;
+    outline-offset: 3px;
+}
 
 /* Animation d'apparition */
 @keyframes apparition {
@@ -32,7 +42,11 @@ header {
     justify-content: space-between;
     flex-wrap: wrap;
     padding: 5px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
+
 /* la partie logo */
 
 #logo {
@@ -49,7 +63,7 @@ header {
 }
 
 #logo span {
-    color: #d4af37;
+    /* CORRIGÉ : doublon de color supprimé */
     color: #D4AF70;
     font-size: 1.6rem;
     font-weight: 700;
@@ -58,7 +72,7 @@ header {
 }
 
 #logo small {
-    color: #d4af37;
+    /* CORRIGÉ : doublon de color supprimé */
     color: #D4AF70;
     font-family: Arial, sans-serif;
     font-size: 0.7rem;
@@ -79,7 +93,8 @@ header nav {
 header nav a {
     text-decoration: none;
     color: #fff;
-    transition: 04.s;
+    /* CORRIGÉ : 04.s était invalide */
+    transition: 0.4s;
 }
 
 header a:hover {
@@ -89,21 +104,22 @@ header a:hover {
 
 
 #Acceuil {
-    background-image: linear-gradient(rgba(27, 24, 24, 0.3), rgba(7, 7, 7, 0.3)), 
-         url(images_uniforme/hero.jpeg); 
-        
+    background-image: linear-gradient(rgba(27, 24, 24, 0.3), rgba(7, 7, 7, 0.3)),
+        url(images_uniforme/hero.jpeg);
+
     background-size: cover;
     background-repeat: no-repeat;
     /* width: 100%;
     height: 100vh; */
     overflow: hidden;
-    
+
 }
 
 .heroMini {
     text-align: center;
-    padding: 100px;
-    margin: 100px;
+    /* CORRIGÉ : valeurs adaptées à la taille de l'écran (avant : 100px fixes) */
+    padding: clamp(30px, 8vw, 100px);
+    margin: clamp(15px, 6vw, 100px);
     color: #F8F5EF;
 
     animation: apparition 1s ease-out;
@@ -129,8 +145,11 @@ header a:hover {
     text-decoration: none;
 
 }
-.heroMini button i{
+
+.heroMini button i {
     font-size: 19px;
+    /* AJOUT : l'icône WhatsApp verte était illisible sur fond vert foncé */
+    color: #F8F5EF;
 }
 
 .heroMini a {
@@ -164,34 +183,40 @@ header a:hover {
 .carte-produit {
     margin-top: 20px;
     border: 1px solid #D4AF70;
-    border-radius: 15px;
-    color: black;
+    /* CORRIGÉ : border-radius en double supprimé (15px puis 50px) */
     border-radius: 50px;
+    color: black;
     margin-bottom: 10px;
     overflow: hidden;
 }
 
- .carte-produit img {
+.carte-produit img {
     border-radius: 30px;
     margin: 10px;
-    transition: 1s ease-out;
     object-fit: contain;
     object-position: center;
-    /* image-rendering: auto; */
+    /* CORRIGÉ : deux "transition" se contredisaient, une seule gardée */
     transition: transform 0.4s ease;
+    /* AJOUT : l'image ne dépasse jamais la carte */
+    max-width: calc(100% - 20px);
+    height: auto;
 }
-.carte-produit img:hover{
-transform: scale(1.02);
-} 
+
+.carte-produit img:hover {
+    transform: scale(1.02);
+}
 
 .carte-produit p {
-    color: rgb(212, 175, 112);
+    /* CORRIGÉ : doublon de color supprimé */
     color: #fff;
     text-align: center;
 
 }
-.carte-produit button i{
+
+.carte-produit button i {
     font-size: 18px;
+    /* AJOUT : icône lisible sur le bouton marron */
+    color: #F8F5EF;
 }
 
 .carte-produit button {
@@ -201,13 +226,15 @@ transform: scale(1.02);
     margin: 10px;
     background-color: #725c37;
     transition: 0.3s;
+    cursor: pointer;
 }
-.carte-produit button:hover{
+
+.carte-produit button:hover {
     background-color: #05654d;
     transform: scale(1.1);
 }
 
-.carte-produit button{
+.carte-produit button {
     text-decoration: none;
     color: #F8F5EF;
 }
@@ -220,7 +247,7 @@ transform: scale(1.02);
 
 
 
- #Apropos {
+#Apropos {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -228,7 +255,7 @@ transform: scale(1.02);
     flex-wrap: wrap;
     background-color: #D4AF70;
     padding: 30px;
-   
+
 }
 
 #Apropos h2 {
@@ -237,10 +264,16 @@ transform: scale(1.02);
     animation: apparition 1s ease-out;
 }
 
-#logoApropos {
+/* CORRIGÉ : #logoApropos (id en double) remplacé par .logoApropos (classe) */
+.logoApropos {
     color: #F8F5EF;
     font-size: 20px;
     animation: apparition 1s ease-out;
+}
+
+/* AJOUT : sur le fond doré du footer, le texte crème était peu lisible */
+#lefooter .logoApropos {
+    color: #173F35;
 }
 
 #Apropos p {
@@ -256,19 +289,24 @@ transform: scale(1.02);
     border: none;
     border-radius: 10px;
     box-shadow: 1px 1px 3px #173F35;
-    transition: 03.s;
+    /* CORRIGÉ : 03.s était invalide */
+    transition: 0.3s;
+    cursor: pointer;
 }
-#Apropos button i{
+
+#Apropos button i {
     font-size: 18px;
+    color: #F8F5EF;
 }
-#Apropos button:hover{
+
+#Apropos button:hover {
     transform: scale(1.1);
 }
 
 #Apropos a {
     text-decoration: none;
     color: #F8F5EF;
-} 
+}
 
 /* la partie contacte */
 #contacte {
@@ -279,6 +317,14 @@ transform: scale(1.02);
     flex-wrap: wrap;
     background-color: #173F35;
     padding: 20px;
+}
+
+/* AJOUT : message d'erreur / de succès du formulaire */
+#erreur {
+    color: #ffd1d1;
+    font-weight: 700;
+    text-align: center;
+    min-height: 1.5em;
 }
 
 #contacte h2 {
@@ -302,16 +348,28 @@ transform: scale(1.02);
     padding: 15px;
     margin: 5px;
     width: 350px;
+    max-width: 100%;
     border-radius: 15px;
     border: none;
 }
 
+/* AJOUT : champ piège anti-robots caché */
+#contacte form .piege {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    padding: 0;
+    margin: 0;
+}
 
 
 textarea {
     padding: 15px;
     margin: 5px;
     width: 350px;
+    max-width: 100%;
     border-radius: 15px;
     border: none;
 }
@@ -319,7 +377,7 @@ textarea {
 #btnsubmit {
     cursor: pointer;
     background-color: #db9825;
-    transition:  1s ease-out;
+    transition: 1s ease-out;
 }
 
 #btnsubmit:hover {
@@ -333,6 +391,20 @@ textarea {
     padding: 30px;
     display: flex;
     justify-content: space-between;
+    /* AJOUT : le footer passe à la ligne au lieu de déborder sur tablette */
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.footerLogo{
+    background-color: #05654d;
+   
+    border-radius: 50px;
+}
+.footerLogo span{
+    color: #f1d29d;
+}
+.footerLogo small {
+    color: #fcfcfc;
 }
 
 #ft {
@@ -378,6 +450,7 @@ textarea {
     font-weight: 800;
     padding: 10px;
 }
+
 .fa-instagram {
     color: #E4405F;
     font-size: 30px;
@@ -424,6 +497,17 @@ textarea {
     transform: scale(1.2);
 }
 
+/* AJOUT : tablette (avant, il n'y avait rien entre 561px et le grand écran) */
+@media (max-width: 900px) {
+    .boutique {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    header nav {
+        gap: 20px;
+    }
+}
+
 /* la responsive mobile */
 @media (max-width:560px) {
     header {
@@ -436,14 +520,22 @@ textarea {
 
     /* la partie logo */
 
-#logo span {
-    font-size: 1.2rem;
-    letter-spacing: 2px;
-}
+    #logo span {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
 
-#logo small {
-    font-size: 0.6rem;
-}
+    #logo small {
+        font-size: 0.6rem;
+    }
+
+    /* AJOUT : le menu reste sur une ligne, plus compact */
+    header nav {
+        margin-right: 0;
+        gap: 14px;
+        justify-content: center;
+        padding-bottom: 4px;
+    }
 
 
     /* la partie Acceuil */
@@ -455,7 +547,7 @@ textarea {
         align-items: flex-start;
         text-align: center;
         background-image:
-            linear-gradient(180deg, #173F35 0%, rgba(23, 63, 53, .92) 32%, rgba(212, 175, 112,0.2) 62%),
+            linear-gradient(180deg, #173F35 0%, rgba(23, 63, 53, .92) 32%, rgba(212, 175, 112, 0.2) 62%),
             url(images_uniforme/hero-mobile.jpg);
         background-size: cover, 100% auto;
         background-position: center, bottom;
@@ -509,7 +601,8 @@ textarea {
     }
 
     .carte-produit p {
-        font-size: 12px;
+        /* CORRIGÉ : 12px était trop petit pour lire (14px) */
+        font-size: 14px;
     }
 
     .carte-produit button {
@@ -521,65 +614,79 @@ textarea {
     }
 
     /* la partie  */
-        #contacte {
-            padding: 15px 10px;
-        }
-    
-        #contacte h2 {
-            font-size: 1.5rem;
-            text-align: center;
-        }
-    
-        #contacte form {
-            width: 100%;
-            max-width: 420px;
-            box-sizing: border-box;
-            padding: 15px 12px;
-            border-radius: 15px;
-        }
-    
-        #contacte form input,
-        #contacte form textarea {
-            width: 100%;
-            box-sizing: border-box;
-            margin: 6px 0;
-            padding: 14px;
-            font-size: 16px;
-        }
-    
-        #contacte form textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-    
-        #btnsubmit {
-            padding: 14px;
-            font-size: 1rem;
-        }
+    #contacte {
+        padding: 15px 10px;
+    }
+
+    #contacte h2 {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    #contacte form {
+        width: 100%;
+        max-width: 420px;
+        box-sizing: border-box;
+        padding: 15px 12px;
+        border-radius: 15px;
+    }
+
+    #contacte form input,
+    #contacte form textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 6px 0;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    #contacte form textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    #btnsubmit {
+        padding: 14px;
+        font-size: 1rem;
+    }
 
 
 
-    #lefooter{
+    #lefooter {
         width: 100%;
         display: flex;
         justify-content: center;
         align-items: center;
         flex-direction: column;
     }
-    #navfooter{
-        display: flex;
-        align-items: center;
-        justify-content:center ;
-        flex-direction: row;
-    }
-    #reseaux{
+
+    #navfooter {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-direction: row;
     }
-   
+
+    #reseaux {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+    }
 
 
 
+
+}
+
+/* AJOUT : respecte le réglage "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
