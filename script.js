@@ -23,7 +23,7 @@ boutons.forEach(function (bouton) {
         const boutons = document.querySelectorAll(".btn-whatsapp");
 
         // mon numero WhatsApp (écrit une seule fois, utilisé pour tous les boutons)
-        const numero = "221782201216";
+        const numero = "221771200004";
 
         // Parcourir tous les boutons
         boutons.forEach(function (bouton) {
